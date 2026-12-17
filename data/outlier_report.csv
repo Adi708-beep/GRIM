@@ -1,6 +1,0 @@
-Column,Lower_Limit,Upper_Limit,Outlier_Count
-oni_anomaly_c,-2.0250000000000004,2.015,17
-roni_anomaly_c,-2.045,2.075,13
-soi_3month,-1.9249999999999998,2.2749999999999995,12
-heat_content_180w_100w_anomaly_c,-2.4399999999999995,2.5,6
-nino34_weekly_mean_c,-2.35,2.21,11

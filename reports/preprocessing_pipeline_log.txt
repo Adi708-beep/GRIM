@@ -1,0 +1,68 @@
+========================================================================
+SECTION 2 — LOAD INPUT DATASET
+========================================================================
+Loaded input : data\enso_cleaned.csv
+Shape        : 923 rows × 13 columns
+Columns      : ['year', 'month', 'month_name', 'season_centered_on_month', 'oni_anomaly_c', 'oni_event_classification', 'roni_anomaly_c', 'roni_event_classification', 'soi_3month', 'heat_content_180w_100w_anomaly_c', 'nino34_weekly_mean_c', 'nino34_weekly_weeks_in_mean', 'date']
+
+========================================================================
+SECTION 3 — DATE CONSTRUCTION & SORTING
+========================================================================
+✓ All year/month combinations produced valid dates.
+✓ No duplicate dates found.
+Date range   : 1950-01-01 → 2026-11-01
+Total rows   : 923
+
+========================================================================
+SECTION 4 — TYPE CONVERSION & MISSINGNESS AUDIT
+========================================================================
+Saved missingness audit: reports\missing_values_summary_v2.csv
+
+========================================================================
+SECTION 5 — SPARSE COLUMN REMOVAL & PERIOD FILTER
+========================================================================
+Dropping 'nino34_weekly_mean_c': ~41% missing (starts 1981-09); redundant with monthly ONI
+Dropping 'nino34_weekly_weeks_in_mean': ~41% missing (starts 1981-09); metadata for weekly mean only
+Dropping 'heat_content_180w_100w_anomaly_c': ~38% missing (starts 1979-01); too sparse for safe imputation
+Filtered >= 1951-02-01: removed 13 rows, 910 remain.
+Dropped 3 rows with missing essential predictors.
+
+========================================================================
+SECTION 6 — FEATURE ENGINEERING (STRICTLY PAST-ONLY)
+========================================================================
+✓ Created lag features for lags [1, 2, 3, 6, 12]
+✓ Created rolling mean/std features for windows [3, 6]
+✓ Created month_sin and month_cos
+
+========================================================================
+SECTION 7 — TARGET CONSTRUCTION
+========================================================================
+✓ Created target_oni_1m, target_oni_3m, target_phase_1m, target_phase_3m
+
+========================================================================
+SECTION 8 — MODEL-READY DATASET CONSTRUCTION
+========================================================================
+Total model features: 24
+1-month dataset shape: 894 rows (1952-02-01 → 2026-07-01)
+3-month dataset shape: 892 rows (1952-02-01 → 2026-05-01)
+
+========================================================================
+SECTION 9 — CHRONOLOGICAL SPLIT
+========================================================================
+Split summary saved to: reports\split_summary_v2.csv
+
+1-month target phase distribution by split:
+
+3-month target phase distribution by split:
+
+========================================================================
+SECTION 10 — VALIDATION CHECKS
+========================================================================
+✓ 1-month dataset: all integrity & alignment checks passed
+✓ 3-month dataset: all integrity & alignment checks passed
+
+========================================================================
+SECTION 11 — SAVE OUTPUT DATASETS
+========================================================================
+✓ Saved 1-month dataset: data\enso_model_ready_v2_1m.csv
+✓ Saved 3-month dataset: data\enso_model_ready_v2_3m.csv
